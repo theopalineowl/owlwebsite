@@ -13,14 +13,20 @@ export function DeckRow({ deck, imageOnLeft }: DeckRowProps) {
         imageOnLeft ? "md:flex-row" : "md:flex-row-reverse"
       }`}
     >
-      <div className="relative w-full md:w-1/2 aspect-[16/9] overflow-hidden rounded-xl border border-white/15 shadow-[0_0_24px_rgba(126,58,237,0.08)]">
-        <Image
-          src={deck.imageSrc}
-          alt={deck.title}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+      <div className="relative w-full md:w-1/2">
+        <div
+          className="pointer-events-none absolute -inset-4 rounded-xl bg-[radial-gradient(ellipse_at_center,rgba(126,58,237,0.5)_0%,rgba(167,139,250,0.22)_42%,transparent_72%)] blur-2xl"
+          aria-hidden
         />
+        <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 shadow-[0_0_0_1px_rgba(196,181,253,0.35),0_0_40px_rgba(126,58,237,0.25),0_24px_48px_rgba(0,0,0,0.35)]">
+          <Image
+            src={deck.imageSrc}
+            alt={deck.title}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
       <div className="w-full md:w-1/2 flex flex-col items-start">
         <h2 className="font-[var(--font-display)] text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-2 text-pretty leading-snug">
