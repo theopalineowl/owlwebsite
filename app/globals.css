@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --bg-parchment: #eef2f7;
-  --color-parchment: #eef2f7;
+  --bg-parchment: #f6f3ed;
+  --color-parchment: #f6f3ed;
   --text-primary: #1e293b;
   --text-muted: #475569;
   /* Accent: nav active tab, primary buttons (e.g. The Journey), links. Change here to update site-wide. */
@@ -371,7 +371,7 @@ body {
   isolation: isolate;
   background-color: #0b1220;
   --text-primary: #ffffff;
-  --text-muted: #fef9c3;
+  --text-muted: #cbd1df;
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.2);
   --shadow-lift: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
@@ -763,4 +763,24 @@ body {
 
 .flipbook-page-inner.flipbook-page-inner--scrollbar::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.06);
+}
+
+/* Shared reading and interaction refinements. */
+html { scroll-padding-top: 6rem; }
+body { line-height: 1.65; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: #e2cda0; color: #17202b; }
+a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #b6a0ec;
+  outline-offset: 5px;
+}
+.skip-link { position: fixed; left: 1rem; top: -6rem; z-index: 100; padding: .75rem 1.5rem; border-radius: .5rem; background: #e2cda0; color: #17202b; }
+.skip-link:focus { top: 1rem; }
+.home-dark { --accent-gold: #c4b5ed; overflow-x: clip; }
+.home-hero { border-bottom: 1px solid rgba(226,205,160,.2); }
+.journey-card, .about-tarot-card { animation: none; }
+.grain-overlay { opacity: .018; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

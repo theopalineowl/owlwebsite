@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type NavLink = { label: string; href: string };
 
 function isActivePath(pathname: string, href: string) {
-  return pathname === href || (href !== "/" && pathname.startsWith(href));
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 
 function MenuIcon({ className }: { className?: string }) {
@@ -50,6 +50,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     queueMicrotask(() => setOpen(false));
@@ -58,29 +59,19 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       {open ? (
         <button
           type="button"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 bg-black/40 md:hidden"
+          className="absolute inset-x-0 h-screen top-full z-40 bg-black/40 xl:hidden"
           aria-label="Close menu"
           onClick={() => setOpen(false)}
         />
@@ -88,6 +79,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       <button
         type="button"
         className="relative z-50 flex items-center justify-center rounded-lg p-2.5 text-[var(--bg-parchment)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+        ref={toggleRef}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
@@ -98,7 +90,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       {open ? (
         <div
           id={panelId}
-          className="absolute left-0 right-0 top-full z-50 border-t border-[var(--bg-parchment)]/20 bg-[var(--text-primary)] shadow-lg md:hidden"
+          className="absolute left-0 right-0 top-full z-50 border-t border-[var(--bg-parchment)]/20 bg-[#111b28] shadow-lg xl:hidden"
           role="navigation"
           aria-label="Mobile"
         >
@@ -109,10 +101,11 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`block rounded-lg px-4 py-3.5 text-center font-[var(--font-display)] text-sm uppercase tracking-wide transition-colors ${
+                    aria-current={active ? "page" : undefined}
+                    className={`block rounded-lg px-4 py-3.5 text-left text-base transition-colors ${
                       active
-                        ? "bg-[var(--accent-gold)] text-[var(--text-primary)]"
-                        : "bg-[var(--text-muted)] text-[var(--bg-parchment)] hover:bg-[var(--text-muted)]/90"
+                        ? "bg-white/10 text-[#e2cda0]"
+                        : "text-slate-200 hover:bg-white/5"
                     }`}
                     onClick={() => setOpen(false)}
                   >

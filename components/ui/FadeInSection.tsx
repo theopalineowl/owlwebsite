@@ -80,7 +80,7 @@ export function FadeInSection({
     <div
       ref={ref}
       className={`transition-all duration-700 ease-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        (visible || prefersReducedMotion) ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       } ${className}`}
     >
       {children}

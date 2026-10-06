@@ -3,7 +3,13 @@ import type { SiteSettings } from "@/lib/sanity/types";
 import { MailerLiteFooterForm } from "@/components/mailerlite/MailerLiteFooterForm";
 
 export function Footer({ settings }: { settings?: SiteSettings | null }) {
-  const links = settings?.navLinks?.filter((l) => l.label && l.href) ?? [];
+  const configuredLinks = settings?.navLinks?.filter((l) => l.label && l.href);
+  const links = configuredLinks?.length ? configuredLinks : [
+    { label: "About Jenny", href: "/about" },
+    { label: "The Journey", href: "/courses" },
+    { label: "Free resources", href: "/resources" },
+    { label: "Contact", href: "/contact" },
+  ];
   const social = settings?.socialLinks?.filter((l) => l.label && l.url) ?? [];
 
   return (
@@ -14,7 +20,7 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
           <p className="text-sm text-[var(--text-muted)] text-center md:text-left">
             {settings?.footerText || "© The Opaline Owl. Grounded spiritual education."}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {links.map((link) => (
               <Link
                 key={link.href}

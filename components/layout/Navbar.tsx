@@ -26,8 +26,8 @@ export function Navbar({ settings }: { settings?: SiteSettings | null }) {
   }));
 
   return (
-    <header className="relative sticky top-0 z-50 bg-[var(--text-primary)]">
-      <nav className="flex items-center justify-between gap-4 py-3 px-4 md:px-8 max-w-7xl mx-auto">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111b28]/95 backdrop-blur-xl">
+      <nav aria-label="Main navigation" className="flex items-center justify-between gap-4 py-3 px-4 md:px-8 max-w-7xl mx-auto">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <span className="inline-flex rounded-full bg-[#f5f0e6] p-0.5 ring-2 ring-[var(--bg-parchment)]/30">
             <Image
@@ -38,11 +38,11 @@ export function Navbar({ settings }: { settings?: SiteSettings | null }) {
               className="rounded-full"
             />
           </span>
-          <span className="font-[var(--font-display)] text-base font-medium text-[var(--bg-parchment)] hidden sm:inline">
+          <span className="font-[var(--font-display)] text-base font-medium text-[var(--bg-parchment)] inline">
             {settings?.siteTitle || "The Opaline Owl"}
           </span>
         </Link>
-        <div className="hidden md:flex flex-1 justify-end min-w-0">
+        <div className="hidden xl:flex flex-1 justify-end min-w-0">
           <NavTabs links={navLinks} />
         </div>
         <MobileNav links={navLinks} />

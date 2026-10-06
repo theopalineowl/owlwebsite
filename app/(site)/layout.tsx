@@ -18,8 +18,9 @@ export default async function SiteLayout({
 
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Navbar settings={settings} />
-      <main className="min-h-screen">{children}</main>
+      <main id="main-content" tabIndex={-1} className="min-h-screen">{children}</main>
       <Footer settings={settings} />
     </>
   );
