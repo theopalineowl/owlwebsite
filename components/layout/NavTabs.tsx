@@ -14,7 +14,7 @@ export function NavTabs({ links }: { links: NavLink[] }) {
         return (
           <li key={link.href}>
             <Link href={link.href} aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full px-3 py-2 text-[13px] transition-colors whitespace-nowrap ${active ? "bg-white/10 text-[#e2cda0]" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
+              className={`inline-flex min-h-11 items-center rounded-full px-3 py-2 text-[13px] transition-colors whitespace-nowrap ${active ? "bg-white/10 text-[#c4b5ed]" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
               {link.label}
             </Link>
           </li>

@@ -78,7 +78,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       ) : null}
       <button
         type="button"
-        className="relative z-50 flex items-center justify-center rounded-lg p-2.5 text-[var(--bg-parchment)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]"
+        className="relative z-50 flex items-center justify-center rounded-lg p-2.5 text-[var(--bg-parchment)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5ed]"
         ref={toggleRef}
         aria-expanded={open}
         aria-controls={panelId}
@@ -104,7 +104,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-lg px-4 py-3.5 text-left text-base transition-colors ${
                       active
-                        ? "bg-white/10 text-[#e2cda0]"
+                        ? "bg-white/10 text-[#c4b5ed]"
                         : "text-slate-200 hover:bg-white/5"
                     }`}
                     onClick={() => setOpen(false)}

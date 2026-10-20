@@ -778,7 +778,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .skip-link { position: fixed; left: 1rem; top: -6rem; z-index: 100; padding: .75rem 1.5rem; border-radius: .5rem; background: #e2cda0; color: #17202b; }
 .skip-link:focus { top: 1rem; }
 .home-dark { --accent-gold: #c4b5ed; overflow-x: clip; }
-.home-hero { border-bottom: 1px solid rgba(226,205,160,.2); }
+.home-hero { border-bottom: 1px solid rgba(196,181,237,.2); }
 .journey-card, .about-tarot-card { animation: none; }
 .grain-overlay { opacity: .018; }
 @media (prefers-reduced-motion: reduce) {
