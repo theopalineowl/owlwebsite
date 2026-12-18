@@ -2,8 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import posthog from "posthog-js";
+import { applyConsent, readConsent, type ConsentMode } from "@/lib/consent";
 
-type Status = "granted" | "denied" | "pending" | "loading";
+type Status = ConsentMode | "loading";
 
 export function CookieBanner() {
   const [status, setStatus] = useState<Status>("loading");
@@ -16,7 +17,7 @@ export function CookieBanner() {
   useEffect(() => {
     const read = () => {
       if (!posthog.__loaded) return;
-      const next = posthog.get_explicit_consent_status();
+      const next = readConsent();
       setStatus(next);
       setOpen(next === "pending");
     };
@@ -42,16 +43,10 @@ export function CookieBanner() {
     panelRef.current?.focus();
   }, [open]);
 
-  function choose(granted: boolean) {
-    if (granted) {
-      posthog.opt_in_capturing();
-      posthog.capture("$pageview");
-      window.dispatchEvent(new Event("opaline:consent"));
-    } else {
-      posthog.opt_out_capturing();
-    }
-    setStatus(granted ? "granted" : "denied");
-    setMessage(granted ? "Analytics on." : "Analytics off.");
+  function choose(mode: Exclude<ConsentMode, "pending">, announcement: string) {
+    applyConsent(mode);
+    setStatus(mode);
+    setMessage(announcement);
     setOpen(false);
   }
 
@@ -75,21 +70,27 @@ export function CookieBanner() {
             Cookies and analytics
           </h2>
           <p id={bodyId} className="mt-2 text-sm leading-relaxed text-slate-200">
-            Analytics stay off until you opt in. If you opt in, we record pages
-            you visit, which decks, posts, and downloads you open, and how you
-            move around the site. You can change this choice anytime.
+            Opt in for full analytics. Essentials only records page visits and
+            crashes. Opt out records nothing. You can change this anytime.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => choose(true)}
+              onClick={() => choose("all", "Analytics on.")}
               className="inline-flex min-h-11 items-center rounded-full bg-[#c4b5ed] px-5 text-sm font-semibold text-[#17202b] hover:bg-[#d4c8f5]"
             >
               Opt in
             </button>
             <button
               type="button"
-              onClick={() => choose(false)}
+              onClick={() => choose("essential", "Page visits and crashes only.")}
+              className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 text-sm text-white hover:bg-white/10"
+            >
+              Essentials only
+            </button>
+            <button
+              type="button"
+              onClick={() => choose("denied", "Opted out.")}
               className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 text-sm text-white hover:bg-white/10"
             >
               Opt out
