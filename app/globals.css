@@ -332,16 +332,19 @@ body {
   animation: step-card-bg-shimmer 14s ease-in-out infinite;
 }
 
-/* Benefits pill icon: subtle pulse */
+/* Benefits pill icon: subtle pulse.
+   Must repeat the violet tint — a keyframe `filter` replaces .step-icon-violet. */
 @keyframes benefits-icon-pulse {
   0%,
   100% {
     transform: scale(1);
-    filter: brightness(1);
+    filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1200%)
+      hue-rotate(244deg) brightness(95%) contrast(95%);
   }
   50% {
     transform: scale(1.06);
-    filter: brightness(1.1);
+    filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1200%)
+      hue-rotate(244deg) brightness(115%) contrast(95%);
   }
 }
 
