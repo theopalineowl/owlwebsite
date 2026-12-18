@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { SectionTwinkles } from "@/components/ui/SectionTwinkles";
 import { motionViewportOnce } from "@/lib/motion/viewport";
+import { track } from "@/lib/analytics";
 
 export function CTASection() {
   return (
@@ -30,7 +31,7 @@ export function CTASection() {
           viewport={motionViewportOnce}
           transition={{ type: "spring", stiffness: 200, damping: 22, delay: 0.1 }}
         >
-          <span className="cta-button-glow inline-flex rounded-full">
+          <span className="cta-button-glow inline-flex rounded-full" onClick={() => track("journey_cta_clicked", { location: "home_cta" })}>
             <Button
               href="/courses"
               className="!text-white !bg-[var(--accent-gold)]/90 hover:!bg-[var(--accent-gold)] relative z-[1]"

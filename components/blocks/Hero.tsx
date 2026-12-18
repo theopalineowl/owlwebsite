@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { track } from "@/lib/analytics";
 import { HeroBackgroundImage } from "./HeroBackgroundImage";
 
 export function Hero() {
@@ -18,8 +19,8 @@ export function Hero() {
           <p className="mt-6 font-[var(--font-display)] text-2xl leading-snug text-[#c4b5ed] sm:text-3xl">Balance. Awareness. Connection.</p>
           <p className="mt-6 max-w-lg text-base leading-8 text-slate-200 sm:text-lg">Explore intuition, meaningful rituals, and the wisdom of the natural world. Find practices that feel like your own.</p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Link href="/courses" className="hero-primary inline-flex min-h-12 items-center justify-center gap-6 rounded-full bg-[#c4b5ed]/90 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c4b5ed]">Explore The Journey <span aria-hidden>↗</span></Link>
-            <Link href="/resources" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 text-sm text-white transition-colors hover:bg-white/10">Find free resources</Link>
+            <Link href="/courses" onClick={() => track("journey_cta_clicked", { location: "hero" })} className="hero-primary inline-flex min-h-12 items-center justify-center gap-6 rounded-full bg-[#c4b5ed]/90 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c4b5ed]">Explore The Journey <span aria-hidden>↗</span></Link>
+            <Link href="/resources" onClick={() => track("resources_cta_clicked", { location: "hero" })} className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 text-sm text-white transition-colors hover:bg-white/10">Find free resources</Link>
           </div>
           <p className="mt-7 text-sm text-slate-300">Awareness · Nature · Inner wisdom</p>
         </div>

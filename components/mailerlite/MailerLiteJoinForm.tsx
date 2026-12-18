@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { track } from "@/lib/analytics";
 import { ML_FORM_MARKUP } from "./mailerLiteFormMarkup";
 
 const WEBFORMS =
@@ -14,6 +15,7 @@ export type MailerLiteSurface = "on-light" | "on-dark";
 function setSuccessHandler() {
   (window as unknown as { ml_webform_success_40131402?: () => void }).ml_webform_success_40131402 =
     function ml_webform_success_40131402() {
+      track("newsletter_submitted", { form: "join_the_journey" });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const w = window as any;
       const $ = w.ml_jQuery || w.jQuery;

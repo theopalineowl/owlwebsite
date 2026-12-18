@@ -16,7 +16,7 @@ export const ML_FORM_MARKUP = `
               <div class="ml-form-fieldRow">
                 <div class="ml-field-group ml-field-name">
                   <input
-                    aria-label="name"
+                    aria-label="First name"
                     type="text"
                     class="form-control"
                     data-inputmask=""
@@ -29,7 +29,7 @@ export const ML_FORM_MARKUP = `
               <div class="ml-form-fieldRow">
                 <div class="ml-field-group ml-field-last_name">
                   <input
-                    aria-label="last_name"
+                    aria-label="Last name"
                     type="text"
                     class="form-control"
                     data-inputmask=""
@@ -43,7 +43,7 @@ export const ML_FORM_MARKUP = `
             <div class="ml-form-fieldRow ml-form-fieldRow-email ml-last-item">
               <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
                 <input
-                  aria-label="email"
+                  aria-label="Email"
                   aria-required="true"
                   type="email"
                   class="form-control"

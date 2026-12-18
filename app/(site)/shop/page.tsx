@@ -4,6 +4,7 @@ import { SectionTwinkles } from "@/components/ui/SectionTwinkles";
 import { Section } from "@/components/layout/Section";
 import { DeckRow } from "@/components/shop/DeckRow";
 import { ShopButton } from "@/components/shop/ShopButton";
+import { TrackView } from "@/components/analytics/TrackView";
 import { decks } from "@/lib/shop/decks";
 import {
   shopIntroParagraphs,
@@ -15,6 +16,7 @@ import {
 export default function ShopPage() {
   return (
     <Section className="relative">
+      <TrackView event="shop_viewed" />
       <SectionTwinkles />
       <div className="max-w-6xl mx-auto w-full px-4 sm:px-8 lg:px-10">
         <FadeInSection delay={0}>

@@ -7,6 +7,7 @@ import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/Card";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { SectionTwinkles } from "@/components/ui/SectionTwinkles";
+import { TrackClick } from "@/components/analytics/TrackClick";
 import { STATIC_BOOK_REVIEWS } from "@/lib/book-reviews/static-reviews";
 import { listTeaseFromBody } from "@/lib/blog/post-tease";
 
@@ -101,6 +102,10 @@ export default async function BookReviewsListPage() {
 
               return (
                 <FadeInSection key={review._id} delay={100 + i * 50}>
+                  <TrackClick
+                    event="book_review_selected"
+                    properties={{ slug: review.slug, title: review.title }}
+                  >
                   <Card
                     href={`/book-reviews/${review.slug}`}
                     variant="dark"
@@ -139,6 +144,7 @@ export default async function BookReviewsListPage() {
                       )}
                     </div>
                   </Card>
+                  </TrackClick>
                 </FadeInSection>
               );
             })

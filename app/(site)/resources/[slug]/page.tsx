@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/Section";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { SectionTwinkles } from "@/components/ui/SectionTwinkles";
 import { ResourceDownloadButton } from "@/components/resources/ResourceDownloadButton";
+import { TrackView } from "@/components/analytics/TrackView";
 import { getResourceBySlug } from "@/lib/resources/get-resources";
 import { STATIC_RESOURCES } from "@/lib/resources/static-resources";
 
@@ -29,6 +30,10 @@ export default async function ResourcePage({
 
   return (
     <Section className="relative">
+      <TrackView
+        event="resource_viewed"
+        properties={{ slug: resource.slug, title: resource.title }}
+      />
       <SectionTwinkles />
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-8 lg:px-10">
         <FadeInSection delay={0}>
@@ -58,6 +63,8 @@ export default async function ResourcePage({
               <ResourceDownloadButton
                 href={downloadHref}
                 label={`Download ${resource.fileLabel}`}
+                slug={resource.slug}
+                title={resource.title}
               />
             </div>
           </div>

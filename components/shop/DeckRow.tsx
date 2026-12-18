@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { track } from "@/lib/analytics";
 import type { OracleDeck } from "@/lib/shop/decks";
 
 type DeckRowProps = {
@@ -7,8 +11,42 @@ type DeckRowProps = {
 };
 
 export function DeckRow({ deck, imageOnLeft }: DeckRowProps) {
+  const rowRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    let sent = false;
+    let visible = false;
+
+    const send = () => {
+      if (sent || !visible) return;
+      sent = track("deck_viewed", {
+        deck_id: deck.id,
+        deck_title: deck.title,
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        send();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(row);
+    window.addEventListener("opaline:consent", send);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("opaline:consent", send);
+    };
+  }, [deck.id, deck.title]);
+
   return (
     <article
+      ref={rowRef}
       className={`flex flex-col gap-6 md:gap-10 lg:gap-14 md:items-center ${
         imageOnLeft ? "md:flex-row" : "md:flex-row-reverse"
       }`}
@@ -43,7 +81,15 @@ export function DeckRow({ deck, imageOnLeft }: DeckRowProps) {
             href={deck.shopUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white bg-gradient-to-b from-violet-500 to-violet-700 shadow-[0_0_24px_rgba(126,58,237,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(126,58,237,0.5)]"
+            aria-label={`Buy ${deck.title}, opens in a new tab`}
+            onClick={() =>
+              track("product_selected", {
+                deck_id: deck.id,
+                deck_title: deck.title,
+                destination: deck.shopUrl,
+              })
+            }
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white bg-gradient-to-b from-violet-500 to-violet-700 shadow-[0_0_24px_rgba(126,58,237,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(126,58,237,0.5)]"
           >
             Buy Now
           </a>

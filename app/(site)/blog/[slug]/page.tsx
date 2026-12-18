@@ -10,6 +10,7 @@ import {
   STATIC_BLOG_POSTS,
   getStaticPostBySlug,
 } from "@/lib/blog/static-posts";
+import { TrackView } from "@/components/analytics/TrackView";
 import { CommentsSection } from "@/components/comments/CommentsSection";
 
 export const revalidate = 60;
@@ -30,6 +31,10 @@ export default async function BlogPostPage({
   if (staticPost) {
     return (
       <Section className="relative">
+        <TrackView
+          event="blog_post_viewed"
+          properties={{ slug, title: staticPost.title }}
+        />
         <SectionTwinkles />
         <div className="max-w-5xl mx-auto w-full px-4 sm:px-8 lg:px-10">
           <FadeInSection delay={0}>
@@ -102,6 +107,10 @@ export default async function BlogPostPage({
 
   return (
     <Section className="relative">
+      <TrackView
+        event="blog_post_viewed"
+        properties={{ slug, title: post.title }}
+      />
       <SectionTwinkles />
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-8 lg:px-10">
         <FadeInSection delay={0}>

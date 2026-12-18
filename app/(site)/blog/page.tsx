@@ -4,6 +4,7 @@ import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/Card";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { SectionTwinkles } from "@/components/ui/SectionTwinkles";
+import { TrackClick } from "@/components/analytics/TrackClick";
 import { STATIC_BLOG_POSTS } from "@/lib/blog/static-posts";
 import { listTeaseFromBody } from "@/lib/blog/post-tease";
 
@@ -103,6 +104,10 @@ export default async function BlogListPage() {
             posts.map((post, i) =>
               post.localCoverSrc ? (
                 <FadeInSection key={post._id} delay={100 + i * 50}>
+                  <TrackClick
+                    event="blog_post_selected"
+                    properties={{ slug: post.slug, title: post.title }}
+                  >
                   <Card
                     href={`/blog/${post.slug}`}
                     variant="dark"
@@ -132,9 +137,14 @@ export default async function BlogListPage() {
                       )}
                     </div>
                   </Card>
+                  </TrackClick>
                 </FadeInSection>
               ) : (
                 <FadeInSection key={post._id} delay={100 + i * 50}>
+                  <TrackClick
+                    event="blog_post_selected"
+                    properties={{ slug: post.slug, title: post.title }}
+                  >
                   <Card
                     href={`/blog/${post.slug}`}
                     variant="dark"
@@ -170,6 +180,7 @@ export default async function BlogListPage() {
                       </div>
                     </div>
                   </Card>
+                  </TrackClick>
                 </FadeInSection>
               )
             )

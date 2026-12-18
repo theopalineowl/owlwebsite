@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { formatDate } from "@/lib/sanity/format";
 import type { CommentTargetType, PublicComment } from "@/lib/comments/types";
+import { track } from "@/lib/analytics";
 
 type Props = {
   targetType: CommentTargetType;
@@ -69,6 +70,7 @@ export function CommentsSection({ targetType, slug }: Props) {
       setAuthorName("");
       setMessage("");
       setSubmitOk(true);
+      track("comment_submitted", { target_type: targetType, slug });
       await load();
     } catch {
       setSubmitError("Network error. Try again.");
@@ -155,17 +157,17 @@ export function CommentsSection({ targetType, slug }: Props) {
             />
           </div>
           {submitError ? (
-            <p className="text-sm text-red-300/95">{submitError}</p>
+            <p role="alert" className="text-sm text-red-300/95">{submitError}</p>
           ) : null}
           {submitOk ? (
-            <p className="text-sm text-emerald-300/95">
+            <p role="status" className="text-sm text-emerald-300/95">
               Thanks — your comment was posted.
             </p>
           ) : null}
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-xl bg-white/15 hover:bg-white/20 border border-white/20 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] disabled:opacity-50 disabled:pointer-events-none transition-colors"
+            className="inline-flex min-h-11 items-center rounded-xl bg-white/15 hover:bg-white/20 border border-white/20 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] disabled:opacity-50 disabled:pointer-events-none transition-colors"
           >
             {submitting ? "Posting…" : "Post comment"}
           </button>

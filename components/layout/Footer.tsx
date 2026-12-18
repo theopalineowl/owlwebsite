@@ -36,6 +36,7 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${s.label}, opens in a new tab`}
                 className="text-sm text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
               >
                 {s.label}

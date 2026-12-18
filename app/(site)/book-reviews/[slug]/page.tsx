@@ -11,6 +11,7 @@ import {
   STATIC_BOOK_REVIEWS,
   getStaticReviewBySlug,
 } from "@/lib/book-reviews/static-reviews";
+import { TrackView } from "@/components/analytics/TrackView";
 import { CommentsSection } from "@/components/comments/CommentsSection";
 
 export const revalidate = 60;
@@ -42,6 +43,10 @@ export default async function BookReviewDetailPage({
     const pages = paginateReviewContent(staticReview.bodyPlaceholder);
     return (
       <Section className="relative">
+        <TrackView
+          event="book_review_viewed"
+          properties={{ slug, title: staticReview.title }}
+        />
         <SectionTwinkles />
         <div className="max-w-5xl mx-auto w-full px-4 sm:px-8 lg:px-10">
           <FadeInSection delay={0}>
@@ -113,6 +118,10 @@ export default async function BookReviewDetailPage({
 
   return (
     <Section className="relative">
+      <TrackView
+        event="book_review_viewed"
+        properties={{ slug, title: review.title }}
+      />
       <SectionTwinkles />
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-8 lg:px-10">
         <FadeInSection delay={0}>

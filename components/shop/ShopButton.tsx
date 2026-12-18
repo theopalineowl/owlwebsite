@@ -1,3 +1,6 @@
+"use client";
+
+import { track } from "@/lib/analytics";
 import { SHOP_ALL_URL } from "@/lib/shop/decks";
 
 const gold =
@@ -9,7 +12,9 @@ export function ShopButton({ className = "" }: { className?: string }) {
       href={SHOP_ALL_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${gold} ${className}`.trim()}
+      aria-label="Open the oracle deck shop, opens in a new tab"
+      onClick={() => track("shop_store_opened", { destination: SHOP_ALL_URL })}
+      className={`${gold} min-h-11 ${className}`.trim()}
     >
       Shop
     </a>

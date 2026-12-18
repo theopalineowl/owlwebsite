@@ -2,6 +2,7 @@ import { client } from "@/lib/sanity/client";
 import { siteSettingsQuery } from "@/lib/sanity/queries";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import "@/components/mailerlite/mailerlite-join-form.css";
 
 export default async function SiteLayout({
@@ -22,6 +23,7 @@ export default async function SiteLayout({
       <Navbar settings={settings} />
       <main id="main-content" tabIndex={-1} className="min-h-screen">{children}</main>
       <Footer settings={settings} />
+      <CookieBanner />
     </>
   );
 }
