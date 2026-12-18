@@ -24,8 +24,8 @@ export function Hero() {
           <p className="mt-7 text-sm text-slate-300">Awareness · Nature · Inner wisdom</p>
         </div>
         <figure className="mx-auto w-full max-w-[280px] md:max-w-[340px]">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-[#c4b5ed]/40 shadow-2xl">
-            <Image src="/images/portait.jpg" alt="Jenny Nunez, founder of The Opaline Owl" fill priority sizes="(max-width: 767px) 280px, 340px" className="object-cover" />
+          <div className="relative aspect-[2/3] overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-[#c4b5ed]/40 shadow-2xl">
+            <Image src="/images/jenny-profile.png" alt="Jenny Nunez, founder of The Opaline Owl" fill priority sizes="(max-width: 767px) 280px, 340px" className="object-cover object-top" />
           </div>
           <figcaption className="mt-5 text-center">
             <p className="font-[var(--font-display)] text-xl">Jenny Nunez</p>
